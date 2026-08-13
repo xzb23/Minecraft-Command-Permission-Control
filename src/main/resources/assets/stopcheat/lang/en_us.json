@@ -1,0 +1,13 @@
+{
+  "itemGroup.stopcheat": "Example Mod Tab",
+  "block.stopcheat.example_block": "Example Block",
+  "item.stopcheat.example_item": "Example Item",
+
+  "stopcheat.configuration.title": "stopcheat Configs",
+  "stopcheat.configuration.section.stopcheat.common.toml": "stopcheat Configs",
+  "stopcheat.configuration.section.stopcheat.common.toml.title": "stopcheat Configs",
+  "stopcheat.configuration.items": "Item List",
+  "stopcheat.configuration.logDirtBlock": "Log Dirt Block",
+  "stopcheat.configuration.magicNumberIntroduction": "Magic Number Text",
+  "stopcheat.configuration.magicNumber": "Magic Number"
+}
