@@ -2,7 +2,7 @@
 Minecraft Command Permission Control
 ======
 
-### 这是一个用于简单的控制Minecraft多人游戏玩家权限的 NeoForge 模组
+### 这是一个用于简单的控制 Minecraft 多人游戏玩家指令权限的 NeoForge 模组
 
 ## 适用版本
 - Minecraft 1.21, 1.21.1
