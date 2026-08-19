@@ -14,9 +14,9 @@ Minecraft Command Permission Control
 3. 重启游戏
 
 ## 支持的功能
-- 禁止玩家使用特定指令 \
+- 禁止玩家使用特定指令 
 > 如/give /fill
-- 禁止玩家使用特定指令的特定参数 \
+- 禁止玩家使用特定指令的特定参数 
 > 如禁用/gamemode creative但可以使用/gamemode spectator
 - 设置绕过限制的玩家白名单
 
