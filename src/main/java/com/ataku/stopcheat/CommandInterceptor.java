@@ -8,20 +8,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.CommandEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public class CommandInterceptor {
 
-    // 这里只放完全禁用的指令，gamemode 单独处理
-    private static final List<String> BLOCKED_COMMANDS = List.of(
-            "give",
-            "fill"
-    );
+    // 从Mod配置获取需要禁用的指令列表
+    private static final List<String> BLOCKED_COMMANDS = new ArrayList<>(Config.BLOCKED_COMMANDS.get());
 
-    public static void register() {
-        NeoForge.EVENT_BUS.register(CommandInterceptor.class);
-    }
 
     @SubscribeEvent
     public static void onCommandExecution(CommandEvent event) {
@@ -29,23 +24,24 @@ public class CommandInterceptor {
         if (parseResults.getContext().getNodes().isEmpty()) return;
 
         CommandSourceStack source = parseResults.getContext().getSource();
+        // 获取玩家输入的指令名
         String commandName = parseResults.getContext().getNodes()
-                .get(0).getNode().getName()
+                .getFirst().getNode().getName()
                 .toLowerCase(Locale.ROOT);
 
         String raw = parseResults.getReader().getString();
 
-        // ========== /gamemode 只拦截 creative ==========
+        // 对 /gamemode 进行单独处理
         if ("gamemode".equals(commandName)) {
             String[] parts = raw.substring(1).trim().split("\\s+");
 
             if (parts.length >= 2) {
                 String modeArg = parts[1].toLowerCase(Locale.ROOT);
 
-                // creative / c / 1 全部拦截
-                if (List.of("creative", "c", "1").contains(modeArg)) {
+                // 仅拦截creative
+                if (List.of("creative", "1").contains(modeArg)) {
                     event.setCanceled(true);
-                    broadcast(source, "§c不准作弊哦(∠·ω< )⌒★");
+                    broadcast(source);
                     return;
                 }
             }
@@ -53,14 +49,17 @@ public class CommandInterceptor {
             return;
         }
 
-        // ========== 拦截其他禁用指令 ==========
+        // 拦截列表中的指令
         if (BLOCKED_COMMANDS.contains(commandName)) {
             event.setCanceled(true);
-            broadcast(source, "§c不准作弊哦(∠·ω< )⌒★");
+            broadcast(source);
         }
     }
 
-    private static void broadcast(CommandSourceStack source, String msg) {
+    // 全服广播作弊
+    private static void broadcast(CommandSourceStack source) {
+        // 从Mod配置获取广播消息
+        String msg = Config.BROADCASTMSG.get();
         Component component = Component.literal(msg);
         for (ServerPlayer player : source.getServer().getPlayerList().getPlayers()) {
             player.sendSystemMessage(component);
