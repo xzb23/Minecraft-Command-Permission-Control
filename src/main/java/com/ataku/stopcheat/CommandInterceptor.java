@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 public class CommandInterceptor {
     public static final org.slf4j.Logger LOGGER = LogUtils.getLogger();
@@ -24,12 +25,16 @@ public class CommandInterceptor {
     private static final int arg_PARAMETERS = 2;
 
     // 从Mod配置获取黑名单列表
-    private static List<List<String>> blackList = initblackList(new ArrayList<>(Config.BLOCKLIST.get()));
+    private static List<List<String>> blackList = initblackList(new ArrayList<>(Config.BLACKLIST.get()));
+    private static List<String> opUUID = Config.BLACKUUID.get().stream()
+            .map(s -> s.toLowerCase(Locale.ROOT))
+            .toList();
+
     public static List<List<String>> initblackList(List<String> commands){
         List<List<String>> blackList = new ArrayList<List<String>>();
         for (String command: commands) {
             List<String> black = new ArrayList<>(Arrays.asList(command.split(CMDSEPARATOR)));
-            if (black.size() < 1){
+            if (black.isEmpty()){
                 LOGGER.warn("{} 配置不可用, 长度错误", command);
             } else if (black.size() < 3){
                 for (int i = 0; black.size() + i < 3; i++){
@@ -45,6 +50,16 @@ public class CommandInterceptor {
         return  blackList;
     }
 
+    public static boolean checkPlayer(CommandSourceStack source){
+        // 不受约束返回true，否则返回false
+        if (source.getEntity() instanceof ServerPlayer){
+            if (opUUID.contains(source.getEntity().getStringUUID())){return true;}
+            return false;
+        }else {
+            return true;
+        }
+    }
+
     @SubscribeEvent
     public static void checkCommand(CommandEvent event) {
         ParseResults<CommandSourceStack> parseResults = event.getParseResults();
@@ -52,6 +67,9 @@ public class CommandInterceptor {
 
         // 获取执行指令的玩家
         CommandSourceStack source = parseResults.getContext().getSource();
+
+        // 检查不管理实例名单
+        if(checkPlayer(source)){return;}
 
         // 获取玩家输入的指令
         String raw = parseResults.getReader().getString();
