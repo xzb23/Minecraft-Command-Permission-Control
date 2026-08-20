@@ -6,15 +6,12 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.CommandEvent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 public class CommandInterceptor {
     public static final org.slf4j.Logger LOGGER = LogUtils.getLogger();
@@ -53,8 +50,7 @@ public class CommandInterceptor {
     public static boolean checkPlayer(CommandSourceStack source){
         // 不受约束返回true，否则返回false
         if (source.getEntity() instanceof ServerPlayer){
-            if (opUUID.contains(source.getEntity().getStringUUID())){return true;}
-            return false;
+            return opUUID.contains(source.getEntity().getStringUUID());
         }else {
             return true;
         }
