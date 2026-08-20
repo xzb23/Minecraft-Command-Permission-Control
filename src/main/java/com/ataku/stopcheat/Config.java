@@ -22,9 +22,9 @@ public class Config {
 
 
 
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKUUID = BUILDER
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> PASSUUID = BUILDER
             .comment("不受约束的玩家UUID列表")
-            .defineList("blacked_players", List.of("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), obj -> obj instanceof String);
+            .defineList("pass_users", List.of("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), obj -> obj instanceof String);
 
 
     public static final ModConfigSpec.ConfigValue<String> BROADCASTMSG = BUILDER

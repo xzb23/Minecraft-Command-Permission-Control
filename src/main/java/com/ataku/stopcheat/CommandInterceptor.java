@@ -23,7 +23,7 @@ public class CommandInterceptor {
 
     // 从Mod配置获取黑名单列表
     private static List<List<String>> blackList = initblackList(new ArrayList<>(Config.BLACKLIST.get()));
-    private static List<String> opUUID = Config.BLACKUUID.get().stream()
+    private static List<String> opUUID = Config.PASSUUID.get().stream()
             .map(s -> s.toLowerCase(Locale.ROOT))
             .toList();
 
