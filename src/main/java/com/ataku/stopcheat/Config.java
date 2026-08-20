@@ -27,7 +27,7 @@ public class Config {
             .comment("格式为{cmd}:{checkIndex}:{arg1[,arg2,...]}")
             .comment("格式为{指令}:{禁用第几个参数}:禁用的参数1[,禁用的参数2,...]}")
             .comment("其中{checkIndex}填0代表禁用整个指令")
-            .defineList("bloaked_commands", List.of("give:0:", "fill:0:", "gamemode:1:creative"), obj -> obj instanceof String);
+            .defineList("blacked_commands", List.of("give:0:", "fill:0:", "gamemode:1:creative"), obj -> obj instanceof String);
 
 
 
