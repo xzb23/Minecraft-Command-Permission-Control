@@ -3,5 +3,9 @@
   "aza.stopcheat.warn.config.stopindex": "{} configuration unavailable, args_STOPINDEX error, reset to 0",
   "aza.stopcheat.log.intercept": "{} used {} command and was intercepted",
   "aza.stopcheat.broadcast.reload": "Configuration reloaded",
-  "aza.stopcheat.broadcast.cheat": "§cNo cheating allowed (>v0"
+  "aza.stopcheat.broadcast.cheat": "§cNo cheating allowed (>v0",
+
+  "stopcheat.configuration.version": "Config Version",
+  "stopcheat.configuration.blacked_commands": "Blacklisted Commands",
+  "stopcheat.configuration.pass_users": "Bypass Users"
 }

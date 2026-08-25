@@ -1,6 +1,12 @@
 package com.ataku.stopcheat;
 
 import java.util.List;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 // An example config class. This is not required, but it's a good idea to have one to keep your config organized.
@@ -27,4 +33,11 @@ public class Config {
 
 
     static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static void configGUI(ModContainer container) {
+        container.registerExtensionPoint(
+                IConfigScreenFactory.class,
+                ConfigurationScreen::new
+        );
+    }
 }
