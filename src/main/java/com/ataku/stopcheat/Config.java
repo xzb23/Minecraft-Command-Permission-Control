@@ -27,11 +27,14 @@ public class Config {
             .defineList("pass_users", List.of("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), obj -> obj instanceof String);
 
 
-    public static final ModConfigSpec.ConfigValue<String> BROADCASTMSG = BUILDER
+    public static final ModConfigSpec.ConfigValue<String> CHEATBROADCASTMSG = BUILDER
             .comment("有人作弊时的广播内容")
-            .define("broadcastmsg", "§c不准作弊哦(>v0");
+            .define("cheatmsg", "§c不准作弊哦(>v0");
 
 
+    public static final ModConfigSpec.ConfigValue<String> RELOADBROADCASTMSG = BUILDER
+            .comment("重载配置时的广播内容")
+            .define("reloadmsg", "配置重载完成");
 
 
     static final ModConfigSpec SPEC = BUILDER.build();

@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.CommandEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,11 +22,20 @@ public class CommandInterceptor {
     private static final int arg_CHECKINDEX = 1;
     private static final int arg_PARAMETERS = 2;
 
-    // 从Mod配置获取黑名单列表
-    private static List<List<String>> blackList = initblackList(new ArrayList<>(Config.BLACKLIST.get()));
-    private static List<String> opUUID = Config.PASSUUID.get().stream()
-            .map(s -> s.toLowerCase(Locale.ROOT))
-            .toList();
+    // 从配置获取黑名单命令和白名单玩家列表
+    private static List<List<String>> blackList;
+    private static List<String> opUUID;
+    private static String cheatMsg;
+
+    public static void applyConfig() {
+        blackList = initblackList(new ArrayList<>(Config.BLACKLIST.get()));
+        opUUID = Config.PASSUUID.get().stream()
+                .map(s -> s.toLowerCase(Locale.ROOT))
+                .toList();
+        cheatMsg = Config.CHEATBROADCASTMSG.get();
+
+        broadcast(String.format("§c%s§r %s", stopcheat.MODID, Config.RELOADBROADCASTMSG.get()));
+    }
 
     public static List<List<String>> initblackList(List<String> commands){
         List<List<String>> blackList = new ArrayList<List<String>>();
@@ -83,27 +93,28 @@ public class CommandInterceptor {
                 if (stopIndex == 0){    // 禁止整个指令而不是特定参数的指令
                     event.setCanceled(true);
                     LOGGER.info("{} used {} command and was intercepted", source.getTextName(), raw);
-                    broadcast(source);
+                    broadcast(cheatMsg);
                 }
                 else {
                     List<String> blackArgs = Arrays.asList(blackCommands.get(arg_PARAMETERS).split(","));
                     if (blackArgs.contains(parts[stopIndex])){    // 禁止特定参数的指令，在配置中定义
                         event.setCanceled(true);
                         LOGGER.info("{} used {} command and was intercepted", source.getTextName(), raw);
-                        broadcast(source);
+                        broadcast(cheatMsg);
                     }
                 }
             }
         }
     }
 
-    // 全服广播作弊
-    private static void broadcast(CommandSourceStack source) {
-        // 从Mod配置获取广播消息
-        String msg = Config.BROADCASTMSG.get();
+    // 全服广播
+    private static void broadcast(String msg) {
+        var server = ServerLifecycleHooks.getCurrentServer();
         Component component = Component.literal(msg);
-        for (ServerPlayer player : source.getServer().getPlayerList().getPlayers()) {
-            player.sendSystemMessage(component);
+        if (server != null) {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                player.sendSystemMessage(component);
+            }
         }
     }
 }

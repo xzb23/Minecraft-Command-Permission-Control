@@ -1,5 +1,6 @@
 package com.ataku.stopcheat;
 
+import net.neoforged.fml.event.config.ModConfigEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -27,6 +28,8 @@ public class stopcheat {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        // 加载配置
+        modEventBus.addListener(this::confUpdate);
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
@@ -34,6 +37,17 @@ public class stopcheat {
     private void commonSetup(FMLCommonSetupEvent event) {
         // hello
         LOGGER.info("HELLO FROM STOPCHEAT");
+    }
+
+    private int confUpdate(ModConfigEvent event){
+        if (event.getConfig().getSpec() != Config.SPEC){
+            return 1; // 其它Mod Config
+        }
+        if (event instanceof ModConfigEvent.Loading || event instanceof ModConfigEvent.Reloading){
+            LOGGER.info("Loading Config File");
+            CommandInterceptor.applyConfig();
+        }
+        return 0;
     }
 
 }
