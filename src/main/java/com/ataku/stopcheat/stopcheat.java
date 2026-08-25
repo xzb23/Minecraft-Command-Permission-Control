@@ -1,6 +1,7 @@
 package com.ataku.stopcheat;
 
 import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -19,18 +20,20 @@ public class stopcheat {
     public static final String MODID = "stopcheat";
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
+    private static boolean firstFlag = true;
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public stopcheat(IEventBus modEventBus, ModContainer modContainer) {
-        // 只在专用服务端执行
         NeoForge.EVENT_BUS.register(CommandInterceptor.class);
-        // Register the commonSetup method for modloading
+        // hello
         modEventBus.addListener(this::commonSetup);
 
         // 加载配置
         modEventBus.addListener(this::confUpdate);
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
+        // L10n
+        NeoForge.EVENT_BUS.addListener(this::loadl10nandconfig);
+        // 注册配置文件
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
@@ -39,13 +42,21 @@ public class stopcheat {
         LOGGER.info("HELLO FROM STOPCHEAT");
     }
 
+    private void loadl10nandconfig(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!firstFlag){return;} //确保只加载一次
+        I18n_.init_();
+        CommandInterceptor.applyConfig();
+        firstFlag = false;
+    }
+
     private int confUpdate(ModConfigEvent event){
         if (event.getConfig().getSpec() != Config.SPEC){
             return 1; // 其它Mod Config
         }
-        if (event instanceof ModConfigEvent.Loading || event instanceof ModConfigEvent.Reloading){
+        if (event instanceof ModConfigEvent.Reloading){
             LOGGER.info("Loading Config File");
             CommandInterceptor.applyConfig();
+            CommandInterceptor.broadcast(String.format("§c%s§r %s", stopcheat.MODID, I18n_.i18nDic.get("aza.stopcheat.broadcast.reload")));
         }
         return 0;
     }

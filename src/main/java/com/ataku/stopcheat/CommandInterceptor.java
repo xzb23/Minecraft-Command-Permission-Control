@@ -32,9 +32,7 @@ public class CommandInterceptor {
         opUUID = Config.PASSUUID.get().stream()
                 .map(s -> s.toLowerCase(Locale.ROOT))
                 .toList();
-        cheatMsg = Config.CHEATBROADCASTMSG.get();
-
-        broadcast(String.format("§c%s§r %s", stopcheat.MODID, Config.RELOADBROADCASTMSG.get()));
+        cheatMsg = I18n_.i18nDic.get("aza.stopcheat.broadcast.cheat");
     }
 
     public static List<List<String>> initblackList(List<String> commands){
@@ -42,7 +40,7 @@ public class CommandInterceptor {
         for (String command: commands) {
             List<String> black = new ArrayList<>(Arrays.asList(command.split(CMDSEPARATOR)));
             if (black.isEmpty()){
-                LOGGER.warn("{} configuration unavailable, length error", command);
+                LOGGER.warn(I18n_.i18nDic.get("aza.stopcheat.warn.config.lan"), command);
             } else if (black.size() < 3){
                 for (int i = 0; black.size() + i < 3; i++){
                     black.add("0");
@@ -51,7 +49,7 @@ public class CommandInterceptor {
             } else if (black.size() == 3){
                 blackList.add(black);
             } else {
-                LOGGER.warn("{} configuration unavailable, length error", command);
+                LOGGER.warn(I18n_.i18nDic.get("aza.stopcheat.warn.config.lan"), command);
             }
         }
         return  blackList;
@@ -87,19 +85,19 @@ public class CommandInterceptor {
                 try {
                     stopIndex = Integer.parseInt(blackCommands.get(arg_CHECKINDEX)); // 将blackCommands[args_STOPINDEX] 转换为为Integer
                 }catch (NumberFormatException e){
-                    LOGGER.warn("{} configuration unavailable, args_STOPINDEX error, reset to 0", String.join(CMDSEPARATOR, blackCommands));
+                    LOGGER.warn(I18n_.i18nDic.get("aza.stopcheat.warn.config.stopindex"), String.join(CMDSEPARATOR, blackCommands));
                     stopIndex = arg_blackLISTCOMMANDNAME;
                 }
                 if (stopIndex == 0){    // 禁止整个指令而不是特定参数的指令
                     event.setCanceled(true);
-                    LOGGER.info("{} used {} command and was intercepted", source.getTextName(), raw);
+                    LOGGER.info(I18n_.i18nDic.get("aza.stopcheat.log.intercept"), source.getTextName(), raw);
                     broadcast(cheatMsg);
                 }
                 else {
                     List<String> blackArgs = Arrays.asList(blackCommands.get(arg_PARAMETERS).split(","));
                     if (blackArgs.contains(parts[stopIndex])){    // 禁止特定参数的指令，在配置中定义
                         event.setCanceled(true);
-                        LOGGER.info("{} used {} command and was intercepted", source.getTextName(), raw);
+                        LOGGER.info(I18n_.i18nDic.get("aza.stopcheat.log.intercept"), source.getTextName(), raw);
                         broadcast(cheatMsg);
                     }
                 }
@@ -108,7 +106,7 @@ public class CommandInterceptor {
     }
 
     // 全服广播
-    private static void broadcast(String msg) {
+    public static void broadcast(String msg) {
         var server = ServerLifecycleHooks.getCurrentServer();
         Component component = Component.literal(msg);
         if (server != null) {
