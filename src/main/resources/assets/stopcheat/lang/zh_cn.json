@@ -1,11 +1,11 @@
 {
   "aza.stopcheat.warn.config.lan": "{} 配置不可用, 长度错误",
-  "aza.stopcheat.warn.config.stopindex": "{} 配置不可用, args_STOPINDEX错误，重置为0",
+  "aza.stopcheat.warn.config.stopindex": "{} 配置不可用, ARG_STOPINDEX错误，重置为0",
   "aza.stopcheat.log.intercept": "{} 使用 {} 命令被拦截",
   "aza.stopcheat.broadcast.reload": "配置重载完成",
   "aza.stopcheat.broadcast.cheat": "§c不准作弊哦(>v0",
 
   "stopcheat.configuration.version": "配置文件版本",
-  "stopcheat.configuration.blacked_commands": "禁用指令列表",
+  "stopcheat.configuration.blocked_commands": "禁用指令列表",
   "stopcheat.configuration.pass_users": "白名单玩家"
 }
